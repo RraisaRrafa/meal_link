@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — MealLink</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div id="brand-mount"></div>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-outline btn-sm">← Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-grid">
+      <div class="auth-visual">
+        <div>
+          <span class="eyebrow">Welcome to MealLink</span>
+          <h2 style="font-size:1.75rem; margin-bottom:8px;">Your Meals, Your Budget, Your Way.</h2>
+          <p style="font-size:0.92rem; color:var(--text-body);">
+            Connect hostel dining schedules, monthly budgets, daily kitchen prep, and real meal confirmations in one calm, organic workspace.
+          </p>
+        </div>
+        <img src="/assets/images/vapa_ilish.jpeg" alt="Bhapa ilish platter">
+        <div style="font-size:0.82rem; color:var(--text-muted);">
+          Role-based dashboards for <strong>Customers</strong>, <strong>Restaurant Managers</strong>, and <strong>Kitchen Staff</strong>.
+        </div>
+      </div>
+
+      <div class="auth-panel" style="display:flex; flex-direction:column; justify-content:center;">
+        <h2 style="font-size:1.55rem; margin-bottom:6px;">Enter MealLink</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:24px;">
+          Type any name and email, pick your role, and you're in.
+        </p>
+
+        <div id="auth-error" class="alert-banner alert-danger" style="display:none;"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-name">Full Name</label>
+            <input type="text" id="login-name" class="form-control" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="login-role">Select Role</label>
+            <select id="login-role" class="form-control" onchange="toggleRestaurantField()" required>
+              <option value="customer">Customer (Hostel / Resident)</option>
+              <option value="manager">Restaurant Manager</option>
+              <option value="staff">Restaurant Staff</option>
+            </select>
+          </div>
+          <div class="form-group" id="login-rest-group" style="display:none;">
+            <label for="login-restaurant">Restaurant</label>
+            <select id="login-restaurant" class="form-control">
+              <option value="1">Padma Catch Kitchen</option>
+              <option value="2">Shobuj Bangla Bistro</option>
+              <option value="3">Dhakaiya Angar Grill</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:10px;">
+            Sign In to MealLink
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
